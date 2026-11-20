@@ -419,3 +419,8 @@ html=open(UI+'index.html').read()
 if 'splashset.js' not in html:
     html=html.replace('<script src="selfupd.js"></script>','<script src="selfupd.js"></script>\n<script src="splashset.js"></script>',1)
     open(UI+'index.html','w').write(html)
+# 0.16.6: clean up older GOG installers already on the drive (gogold.js after gog.js)
+html=open(UI+'index.html').read()
+if 'gogold.js' not in html:
+    html=html.replace('<script src="gog.js"></script>','<script src="gog.js"></script>\n<script src="gogold.js"></script>',1)
+    open(UI+'index.html','w').write(html)

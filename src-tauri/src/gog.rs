@@ -150,7 +150,7 @@ impl Default for GogCfg {
 fn cfg_path() -> PathBuf {
     store::app_dir().join("gog.json")
 }
-fn cfg() -> MutexGuard<'static, GogCfg> {
+pub(crate) fn cfg() -> MutexGuard<'static, GogCfg> {
     static C: OnceLock<Mutex<GogCfg>> = OnceLock::new();
     C.get_or_init(|| {
         let c: GogCfg = std::fs::read_to_string(cfg_path()).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
@@ -184,7 +184,7 @@ fn now_ts() -> i64 {
 fn vault_root(core: &Core) -> String {
     core.cfg.lock().unwrap().root.clone()
 }
-fn gog_dir(core: &Core) -> PathBuf {
+pub(crate) fn gog_dir(core: &Core) -> PathBuf {
     let d = cfg().dir.clone();
     if d.trim().is_empty() {
         Path::new(&vault_root(core)).join("GOG")
@@ -1228,6 +1228,21 @@ pub struct View {
     pub saves_dir: String,
 }
 
+/// The part of an installer's name before its version: older versions start the same way.
+/// Windows writes the version as it is (setup_ai_war_2_6.000a_(64bit)_(95426).exe), the Linux .sh with
+/// "_" for "." (ai_war_2_6_000a_95427.sh): 0.16.6 looks for both, so old .sh files are found too.
+pub(crate) fn name_prefix(fname: &str, version: &str) -> Option<String> {
+    let vtok = version.split_whitespace().next().unwrap_or("");
+    if vtok.is_empty() {
+        return None;
+    }
+    let mut tries = vec![vtok.to_string()];
+    if vtok.contains('.') {
+        tries.push(vtok.replace('.', "_"));
+    }
+    tries.iter().find_map(|t| fname.find(&format!("_{t}")).map(|i| fname[..i + 1].to_string()))
+}
+
 /// version text from an older installer's name: setup_<x>_<version>_(...)...
 fn version_in(name: &str, prefix: &str) -> String {
     let rest = &name[prefix.len().min(name.len())..];
@@ -1263,11 +1278,8 @@ fn game_view(c: &GogCfg, dir: &Path, g: &LGame, ver: &HashMap<String, Verified>,
                 inst_dirs.insert(d.to_path_buf());
             }
             // the part of the name before the version: older versions start the same way
-            let vtok = f.version.split_whitespace().next().unwrap_or("");
-            if !vtok.is_empty() {
-                if let Some(i) = f.fname.find(&format!("_{vtok}")) {
-                    prefixes.push((f.fname[..i + 1].to_string(), f.fname.rsplit('.').next().unwrap_or("").to_string()));
-                }
+            if let Some(pre) = name_prefix(&f.fname, &f.version) {
+                prefixes.push((pre, f.fname.rsplit('.').next().unwrap_or("").to_string()));
             }
         }
         let mut fv = FView {
@@ -1449,7 +1461,7 @@ fn settings_json(c: &GogCfg) -> serde_json::Value {
     })
 }
 
-fn view_blocking(core: &Core) -> Result<View, String> {
+pub(crate) fn view_blocking(core: &Core) -> Result<View, String> {
     let c = cfg().clone();
     let dir = gog_dir(core);
     let lib = load_lib(&dir);
@@ -1495,7 +1507,7 @@ fn view_cache() -> MutexGuard<'static, Option<View>> {
     V.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner())
 }
 static VIEWING: AtomicBool = AtomicBool::new(false);
-fn fresh_view(app: &tauri::AppHandle, core: &Core) -> Result<View, String> {
+pub(crate) fn fresh_view(app: &tauri::AppHandle, core: &Core) -> Result<View, String> {
     let _ = app.asset_protocol_scope().allow_directory(gog_dir(core), true);
     let v = view_blocking(core)?;
     *view_cache() = Some(v.clone());
@@ -2079,7 +2091,7 @@ async fn dl_file(app: &tauri::AppHandle, core: &Core, dir: &Path, gid: u64, f: &
 }
 
 /// After all new files of a game are in: older installers to _duplicates (or deleted).
-fn finish_game(core: &Core, dir: &Path, gv: &GView, old_mode: &str) {
+pub(crate) fn finish_game(core: &Core, dir: &Path, gv: &GView, old_mode: &str) {
     for rel in &gv.old {
         let src = dir.join(rel);
         if old_mode == "delete" {

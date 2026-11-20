@@ -11,6 +11,7 @@ mod esde;
 mod extras;
 mod frontends;
 mod gog;
+mod gogold;
 mod journal;
 mod library;
 mod libretro;
@@ -1299,6 +1300,8 @@ pub fn run() {
             gog::gog_saves_get,
             gog::gog_saves_dir,
             gog::gog_saves_copy,
+            gogold::gog_old_sum,
+            gogold::gog_old_clean,
             retroarch::rarch_status,
             retroarch::rarch_check,
             retroarch::rarch_install,
