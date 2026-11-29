@@ -42,14 +42,14 @@ npx tauri build --bundles appimage,deb
 ## 4. Make the three release files
 
 ```sh
-sh tools/mkpkg.sh 0.16.6 out
+sh tools/mkpkg.sh 0.16.7 out
 ```
 
 `out/` then has:
 
-- `emu-vault-0.16.6.sh`: standalone, with chdman and xdelta3 (`tools/head-template.sh` is its start script)
-- `emu-vault-lite-0.16.6.sh`: the same without chdman and xdelta3
-- `emu-vault_0.16.6_amd64.deb`
+- `emu-vault-0.16.7.sh`: standalone, with chdman and xdelta3 (`tools/head-template.sh` is its start script)
+- `emu-vault-lite-0.16.7.sh`: the same without chdman and xdelta3
+- `emu-vault_0.16.7_amd64.deb`
 
 ## 5. Release
 
