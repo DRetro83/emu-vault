@@ -11,6 +11,7 @@
   <a href="#install">Install</a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#gog-backup">GOG backup</a> ·
+  <a href="#github-backup">GitHub backup</a> ·
   <a href="#the-vault">The vault</a>
 </p>
 
@@ -36,6 +37,7 @@ Emu Vault puts it back together. Everything lives in **one folder** (your vault)
 | **Knows your collection** | Compares your games with No-Intro, Redump and FinalBurn Neo, so you see what you have and what's still missing. |
 | **Backs up your saves** | Per emulator, on a schedule you choose. |
 | **Keeps your GOG games** | A full, verified backup of the GOG games you own: installers, extras and DLC. [More below](#gog-backup). |
+| **Keeps your GitHub** | Every repository of your account, with its whole history and the files of its releases. [More below](#github-backup). |
 | **Works with your frontend** | Sets up ES-DE and RetroArch to use your vault, with a Setup check that tells you what points where. |
 
 <p align="center">
@@ -62,6 +64,19 @@ To play, install the games with GOG Galaxy or Heroic. Emu Vault is the safe copy
 </p>
 <p align="center"><sub>Example library with made-up games.</sub></p>
 
+## GitHub backup
+
+What you make lives on GitHub. Emu Vault keeps a copy of all of it on your own drive.
+
+- **Connect with a read-only token** (private repositories too), or just your user name for the public ones. The token can only read: Emu Vault can't change anything on your GitHub with it.
+- **A full copy of every repository**: all branches, tags and the whole history. Git is built in, nothing to install.
+- **Release files too**: the ISOs, installers and packages you publish. All releases, the latest 3, the latest only, or none. Checked against GitHub's SHA-256 checksum, and downloads pick up where they stopped.
+- **Wiki pages** and your **forks**, if you like.
+- **Nothing is ever removed** because it was removed on GitHub: deleted branches, force-pushes and deleted repositories stay in your copy.
+- **Checked once a day** while Emu Vault runs; new commits and releases are backed up by themselves. Home shows whether everything is backed up.
+
+Each repository gets a folder `<owner>/<repository>/` with `repo.git`, `releases/` and `wiki.git`. `HOW-TO-RESTORE.txt` in the folder explains how to get your files back (`git clone repo.git`).
+
 ## Install
 
 Every release has these files. You need one.
@@ -74,8 +89,8 @@ Every release has these files. You need one.
 | `emu-vault-<version>-windows-portable.exe` | **Windows 10 and 11, early version.** No install: just start it. RetroArch, its cores, ES-DE and the Play button work; separate emulators (PCSX2, DuckStation…), sorting BIOS files from a folder and updating itself still need Linux, and the app tells you when you reach one of those. |
 
 ```sh
-chmod +x emu-vault-0.16.7.sh
-./emu-vault-0.16.7.sh
+chmod +x emu-vault-0.17.0.sh
+./emu-vault-0.17.0.sh
 ```
 
 **On a USB stick.** Put the Windows `.exe` and the Linux `.sh` side by side on a stick. The `.exe` makes a folder `emu-vault-data` next to itself, and the `.sh` uses that folder too when it's there, so both share your settings and your GOG login. The folders (your vault, your GOG folder) are remembered per computer, because the stick and your drives get different names on every PC.

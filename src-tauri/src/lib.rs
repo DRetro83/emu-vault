@@ -10,6 +10,7 @@ mod discs;
 mod esde;
 mod extras;
 mod frontends;
+mod github;
 mod gog;
 mod gogold;
 mod journal;
@@ -1203,6 +1204,7 @@ pub fn run() {
             }
             app.manage(core);
             gog::start(app.handle().clone());
+            github::start(app.handle().clone());
             bundle::apply(app.handle().clone());
             {
                 // 0.9: without "start games from the vault", ES-DE goes back to its own find rules
@@ -1263,6 +1265,16 @@ pub fn run() {
             esde::esde_setup,
             esde::esde_start,
             esde::esde_where,
+            github::gh_view,
+            github::gh_set,
+            github::gh_connect,
+            github::gh_disconnect,
+            github::gh_refresh,
+            github::gh_backup,
+            github::gh_stop,
+            github::gh_check,
+            github::gh_selftest_path,
+            github::gh_selftest_user,
             gog::gog_login_url,
             gog::gog_login_code,
             gog::gog_login_window,

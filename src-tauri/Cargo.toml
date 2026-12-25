@@ -1,6 +1,6 @@
 [package]
 name = "emu-vault"
-version = "0.16.7"
+version = "0.17.0"
 description = "Keeps your emulators, BIOS files and ROM folders up to date and backed up"
 edition = "2021"
 
@@ -36,6 +36,8 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 notify = { version = "6", default-features = false }
 tauri-plugin-notification = "2"
 rusqlite = { version = "0.32", features = ["bundled"] }
+# GitHub backups (github.rs): git inside the app, no git needed on the PC
+gix = { version = "0.91", default-features = false, features = ["blocking-http-transport-reqwest-rust-tls", "sha1", "credentials"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full"] }

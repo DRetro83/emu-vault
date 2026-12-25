@@ -1,0 +1,22 @@
+/* GitHub backups — separate module styles (remove with github.js) */
+.gh-ic{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;color:var(--accent);background:var(--panel)}
+.gh-ic.fork{font-size:16px}
+.gh-job{gap:4px}
+.gh-job .mono{overflow-wrap:anywhere}
+.gh-prog{width:100%;max-width:420px;margin-top:4px}
+.gh-tab .n.quiet{color:var(--muted)}
+.view.gh .gog-head{grid-template-columns:34px minmax(0,1fr) auto}
+.view.gh .gog-det{padding-left:58px}
+.view.gh .gog-set-sec label.inline,.view.gh .set-sec label.inline{display:flex;gap:8px;align-items:center}
+.view.gh .set-sec .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+.view.gh .gog-path .btn{white-space:nowrap}
+/* sidebar: the GITHUB group, like GOG */
+html:not([data-skin="modern"]) .rbar.gh-sec{margin-top:14px}
+html[data-skin="modern"] .side-sec.gh-sec{border-top:0;margin-top:10px;padding-top:12px}
+html[data-skin="modern"] .side-sec.gh-sec span{background:color-mix(in srgb,#3fb950 20%,transparent);color:color-mix(in srgb,#3fb950 80%,var(--ink))}
+html[data-skin="modern"] .tab.gh-tab[aria-selected="true"]{background:color-mix(in srgb,#3fb950 14%,var(--panel))}
+@media (min-width:900px) and (max-height:820px){ html:not([data-skin="modern"]) .rbar.gh-sec{margin-top:8px} }
+@media (max-width:899px){
+  .tabs .gh-tab{display:none!important}
+  .view.gh .gog-det{padding-left:12px}
+}

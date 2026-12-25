@@ -424,3 +424,9 @@ html=open(UI+'index.html').read()
 if 'gogold.js' not in html:
     html=html.replace('<script src="gog.js"></script>','<script src="gog.js"></script>\n<script src="gogold.js"></script>',1)
     open(UI+'index.html','w').write(html)
+# 0.17: GitHub backups (github.js after gogold.js, github.css after gog.css; remove these lines and github.js/github.css to take it out)
+html=open(UI+'index.html').read()
+if 'github.js' not in html:
+    html=html.replace('<script src="gogold.js"></script>','<script src="gogold.js"></script>\n<script src="github.js"></script>',1)
+    html=html.replace('<link rel="stylesheet" href="gog.css">','<link rel="stylesheet" href="gog.css">\n<link rel="stylesheet" href="github.css">',1)
+    open(UI+'index.html','w').write(html)
